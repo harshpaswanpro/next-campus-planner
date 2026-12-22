@@ -1,0 +1,54 @@
+{
+  "schools": 22350,
+  "cities": 82,
+  "cities_that_pass": 15,
+  "schools_per_100k": {
+    "Andhra Pradesh": 2.8,
+    "Karnataka": 6.1,
+    "Kerala": 41.2,
+    "Puducherry": 7.9,
+    "Tamil Nadu": 3.1,
+    "Telangana": 3.2
+  },
+  "reach_now": 0.2484,
+  "plan": {
+    "picks": [
+      {
+        "city": "Chennai",
+        "added": 0.0733
+      },
+      {
+        "city": "Coimbatore",
+        "added": 0.0711
+      },
+      {
+        "city": "Vijayawada",
+        "added": 0.0462
+      }
+    ],
+    "reach": 0.439,
+    "best_possible": 0.439
+  },
+  "pins_as_they_are": {
+    "picks": [
+      "Thrissur",
+      "Kollam",
+      "Kozhikode"
+    ],
+    "true_reach": 0.3489
+  },
+  "runs": 2000,
+  "top_three_share": {
+    "Chennai": 1.0,
+    "Coimbatore": 0.9395,
+    "Vijayawada": 0.686,
+    "Thiruvananthapuram": 0.167,
+    "Visakhapatnam": 0.147,
+    "Palakkad": 0.0605
+  },
+  "first_pick_share": {
+    "Chennai": 0.5195,
+    "Coimbatore": 0.423,
+    "Palakkad": 0.0575
+  }
+}

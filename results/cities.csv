@@ -1,0 +1,83 @@
+name,state,lat,lon,offices,hosts,allowed,added,taken
+Chennai,Tamil Nadu,13.0801,80.2808,154,79,True,0.0733,0.0129
+Coimbatore,Tamil Nadu,11.0018,76.9628,34,61,True,0.0712,0.025
+Palakkad,Kerala,10.7682,76.6521,8,32,False,0.0687,0.0207
+Thrissur,Kerala,10.5256,76.2145,52,20,True,0.0607,0.0175
+Tiruppur,Tamil Nadu,11.1018,77.3452,7,9,False,0.0605,0.0254
+Malappuram,Kerala,11.0429,76.0808,21,15,True,0.0593,0.0219
+Kanchipuram,Tamil Nadu,12.8364,79.7053,1,6,False,0.0591,0.0154
+Kochi,Kerala,9.9679,76.2444,290,33,True,0.0552,0.0153
+Alappuzha,Kerala,9.4923,76.3291,10,11,True,0.0507,0.0114
+Erode,Tamil Nadu,11.3306,77.7277,4,11,False,0.0502,0.0274
+Kozhikode,Kerala,11.2451,75.7755,33,11,True,0.0495,0.0227
+Karur,Tamil Nadu,10.9596,78.0808,1,5,False,0.0487,0.0244
+Dindigul,Tamil Nadu,10.3656,77.9693,2,5,False,0.0484,0.0221
+Vijayawada,Andhra Pradesh,16.5192,80.6238,17,21,True,0.0466,0.0119
+Kollam,Kerala,8.8871,76.5907,12,19,True,0.0459,0.0064
+Sivakasi,Tamil Nadu,9.4508,77.7977,0,2,False,0.0443,0.0122
+Guntur,Andhra Pradesh,16.2915,80.4542,7,27,False,0.0435,0.012
+Madurai,Tamil Nadu,9.9261,78.1141,6,10,False,0.043,0.0151
+Salem,Tamil Nadu,11.6552,78.1582,4,9,False,0.0425,0.0331
+Vellore,Tamil Nadu,12.9072,79.131,1,2,False,0.0417,0.0188
+Thiruvananthapuram,Kerala,8.4882,76.9476,69,42,True,0.0416,0.0047
+Tirunelveli,Tamil Nadu,8.7332,77.7103,1,7,False,0.0412,0.0057
+Eluru,Andhra Pradesh,16.7104,81.1154,0,6,False,0.041,0.0112
+Cuddalore,Tamil Nadu,11.7564,79.7635,12,9,True,0.0407,0.0158
+Tiruchirappalli,Tamil Nadu,10.8071,78.6881,4,22,False,0.0404,0.0217
+Tirupati,Andhra Pradesh,13.6316,79.4232,4,10,False,0.0389,0.0154
+Chittoor,Andhra Pradesh,13.2161,79.0973,0,2,False,0.0381,0.0169
+Machilipatnam,Andhra Pradesh,16.1817,81.1348,0,2,False,0.0376,0.0112
+Mysuru,Karnataka,12.3052,76.6554,6,11,False,0.0364,0.0305
+Khammam,Telangana,17.2465,80.15,2,6,False,0.0347,0.0153
+Nagercoil,Tamil Nadu,8.184,77.4315,4,9,False,0.0344,0.0037
+Rajamahendravaram,Andhra Pradesh,17.005,81.7805,3,2,False,0.0344,0.0096
+Thoothukudi,Tamil Nadu,8.8053,78.1453,1,3,False,0.0341,0.0056
+Kannur,Kerala,11.8764,75.3738,2,14,False,0.0337,0.0233
+Pudukkottai,Tamil Nadu,10.3827,78.8191,0,2,False,0.0336,0.0158
+Visakhapatnam,Andhra Pradesh,17.6936,83.2921,22,20,True,0.0336,0.0019
+Thanjavur,Tamil Nadu,10.786,79.1381,1,9,False,0.0335,0.019
+Kumbakonam,Tamil Nadu,10.9604,79.3821,1,6,False,0.032,0.018
+Karaikudi,Tamil Nadu,10.0728,78.7795,0,7,False,0.0312,0.012
+Vizianagaram,Andhra Pradesh,18.1141,83.4114,1,10,False,0.0309,0.0014
+Dharmapuri,Tamil Nadu,12.1348,78.159,0,1,False,0.0308,0.0366
+Kakinada,Andhra Pradesh,16.9437,82.2351,1,8,False,0.0294,0.0061
+Nellore,Andhra Pradesh,14.4494,79.9874,0,2,False,0.0253,0.0152
+Ongole,Andhra Pradesh,15.5059,80.0499,2,2,False,0.0247,0.015
+Srikakulam,Andhra Pradesh,18.2949,83.8939,0,1,False,0.0244,0.0013
+Suryapet,Telangana,17.1405,79.6225,0,4,False,0.0237,0.0186
+Mandya,Karnataka,12.5239,76.8962,0,2,False,0.0232,0.032
+Miryalaguda,Telangana,16.871,79.5617,2,0,False,0.023,0.0172
+Raichur,Karnataka,16.1983,77.3527,1,4,False,0.0226,0.0142
+Udupi,Karnataka,13.3419,74.7473,0,1,False,0.0224,0.0061
+Mangaluru,Karnataka,12.8698,74.843,4,16,False,0.0218,0.0094
+Hassan,Karnataka,13.0071,76.0993,4,9,False,0.0217,0.0207
+Chikkamagaluru,Karnataka,13.318,75.7739,2,1,False,0.0188,0.0148
+Kadapa,Andhra Pradesh,14.4753,78.8217,1,5,False,0.0183,0.0172
+Warangal,Telangana,17.9821,79.5971,5,9,False,0.0174,0.0182
+Kurnool,Andhra Pradesh,15.8309,78.0425,1,7,False,0.017,0.0153
+Shivamogga,Karnataka,13.9326,75.575,0,3,False,0.0168,0.0068
+Nalgonda,Telangana,17.0504,79.2669,1,0,False,0.0161,0.0191
+Ballari,Karnataka,15.143,76.9173,1,2,False,0.0158,0.0132
+Anantapur,Andhra Pradesh,14.6783,77.6065,1,2,False,0.0156,0.0101
+Hosapete,Karnataka,15.2665,76.3872,1,3,False,0.0154,0.0111
+Bagalkote,Karnataka,16.1853,75.6968,0,2,False,0.0151,0.0082
+Kalaburagi,Karnataka,17.331,76.8334,0,5,False,0.0147,0.0098
+Hubli,Karnataka,15.3518,75.138,2,8,False,0.0145,0.0058
+Ranebennur,Karnataka,14.6166,75.6342,0,1,False,0.0138,0.0062
+Kolar,Karnataka,13.1367,78.1337,1,3,False,0.0136,0.0252
+Mahbubnagar,Telangana,16.7435,77.9923,2,3,False,0.0135,0.0164
+Davanagere,Karnataka,14.4661,75.9206,1,4,False,0.0131,0.0074
+Vijayapura,Karnataka,16.827,75.7175,1,0,False,0.0123,0.0074
+Hosur,Tamil Nadu,12.7329,77.8309,37,18,True,0.0121,0.0427
+Chitradurga,Karnataka,14.2266,76.4005,0,1,False,0.0107,0.009
+Karimnagar,Telangana,18.4348,79.1328,2,6,False,0.0095,0.013
+Belagavi,Karnataka,15.8573,74.5069,4,7,False,0.0091,0.0037
+Ramagundam,Telangana,18.7615,79.4788,4,1,False,0.0084,0.0082
+Siddipet,Telangana,18.1018,78.852,0,2,False,0.0079,0.015
+Bengaluru,Karnataka,12.9768,77.5901,1513,103,True,0.0067,0.1008
+Tumakuru,Karnataka,13.3401,77.1006,4,6,False,0.0056,0.0158
+Bidar,Karnataka,17.9166,77.5113,1,3,False,0.0039,0.0095
+Nizamabad,Telangana,18.6732,78.0978,0,2,False,0.0037,0.0039
+Adilabad,Telangana,19.6759,78.534,2,0,False,0.0032,0.0023
+Mirjapur,Telangana,19.1105,77.9578,0,1,False,0.0028,0.0023
+Hyderabad,Telangana,17.3606,78.4741,340,312,True,0.0005,0.0298
