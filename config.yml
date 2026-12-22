@@ -1,0 +1,38 @@
+# Change anything here and run `nextcampus run` again.
+campuses: 3                 # how many new campuses to place
+
+open_now:                   # campuses named on newtonschool.co, December 2026. Delhi NCR is too far north to matter here
+  - {city: Bengaluru, lat: 12.9193, lon: 77.5040}   # S-VYASA, from the map
+  - {city: Hyderabad, lat: 17.3850, lon: 78.4867}   # city centre
+  - {city: Pune, lat: 18.5204, lon: 73.8567}        # city centre, just outside the map
+
+pull:
+  half_km: 75               # ASSUMPTION: every 75 km from a campus halves its pull on a student
+
+must_have:
+  offices: 10               # ASSUMPTION: mapped tech and company offices within office_km, for internships
+  office_km: 25
+  hosts: 3                  # ASSUMPTION: mapped universities or engineering colleges that could host a campus
+  host_km: 30
+  city_gap_km: 30           # a city this close to a bigger one is treated as part of it
+
+demand:
+  fix_mapping: true         # weight each state's schools to its population
+  schools: all              # all, or private (names that do not say government)
+  income: 0.0               # 0 ignores income. 1 weights each state by income per person
+
+states:                     # population: Census 2011, millions, today's borders. income: GSDP per person 2024-25, rupees
+  Andhra Pradesh: {population: 49.4, income: 297715}
+  Karnataka: {population: 61.1, income: 425099}
+  Kerala: {population: 33.4, income: 346437}
+  Puducherry: {population: 1.2, income: 306119}
+  Tamil Nadu: {population: 72.1, income: 403847}
+  Telangana: {population: 35.2, income: 419650}
+
+scenarios:                  # low and high end of each assumption
+  runs: 2000
+  seed: 11
+  half_km: [40, 150]
+  offices: [0, 25]
+  income: [0.0, 1.0]
+  state_error: 0.2          # each state's weight can be up to 20% too high or too low
