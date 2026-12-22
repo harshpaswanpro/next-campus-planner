@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where should the next campus open?</title>
+<style>
+:root{--board:#1f3a31;--deep:#182e27;--chalk:#f1f2e8;--dust:#b5c4ba;--line:#4b6a5d;--c1:#ffd95a;--c2:#ff9fb8;--c3:#8fd3ff;--wood:#8a5a34;--wood2:#6d4526}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--chalk);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+h1,h2,.hand{font-family:"Segoe Print","Bradley Hand","Chalkboard SE",cursive;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.55rem,4vw,2.5rem)}h2{font-size:1.4rem}
+p{margin:.5rem 0;max-width:66ch}.soft{color:var(--dust)}a{color:var(--c1)}
+header,section{max-width:1240px;margin:0 auto;padding:1.4rem 1.2rem}
+.class{max-width:1240px;margin:0 auto;padding:0 1.2rem}
+.frame{border:12px solid var(--wood);border-bottom:0;border-radius:6px 6px 0 0;background:var(--board);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr)}
+.map{position:relative;height:min(86vh,760px);min-height:480px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.side{padding:1.1rem 1.2rem;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:.9rem}
+.big{font-size:3rem;line-height:1.1}
+.meter{position:relative;height:16px;border:2px solid var(--chalk);border-radius:9px 7px 10px 6px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%;transition:width .7s ease-out}
+.flags{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.flags li{border-left:5px solid var(--c);padding:.1rem 0 .1rem .7rem}
+.flags small{display:block;color:var(--dust);font-size:.86rem}
+.flags button{float:right}
+.say{min-height:3.2em}
+.ledge{background:linear-gradient(var(--wood),var(--wood2));border-radius:0 0 6px 6px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+button{font:inherit;color:var(--chalk);background:rgba(16,30,25,.82);border:1px solid #d8c3ae;border-radius:6px;padding:.45rem .9rem;min-height:42px;cursor:pointer}
+button:hover{background:#0f1d18}button.main{background:var(--chalk);color:#1b2722;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.mini{min-height:30px;padding:.1rem .6rem;border-color:var(--line);font-size:.88rem}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.switch{display:flex;margin-left:auto;flex-wrap:wrap}
+.switch button{border-radius:0}.switch button:first-child{border-radius:6px 0 0 6px}.switch button:last-child{border-radius:0 6px 6px 0}
+.switch [aria-pressed=true]{background:var(--c1);color:#2a2206;font-weight:600}
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 1.8rem;margin-top:1rem}
+label output{float:right;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--c1);height:28px}
+.bars{display:grid;gap:.5rem;max-width:760px;margin-top:1rem}
+.bars div{display:grid;grid-template-columns:165px 1fr;gap:.8rem;align-items:center}
+.bars span{display:flex;gap:.6rem;align-items:center}
+.bars u{display:block;height:18px;background:var(--chalk);border-radius:0 5px 4px 0;min-width:3px}
+.bars .hot u{background:var(--c1)}
+.scroll{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:6px;margin-top:.8rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.4rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--deep)}
+th:first-child,td:first-child{text-align:left}
+tr.no td{color:var(--dust)}
+@media(max-width:760px){.frame{grid-template-columns:1fr}.map{height:385px;min-height:0}.side{border-left:0;border-top:2px dashed var(--line)}.switch{margin-left:0}.bars div{grid-template-columns:120px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Where should the next campus open?</h1>
+<p>Newton School of Technology teaches at partner universities in Bengaluru, Hyderabad, Pune and Delhi NCR. You have <strong>three new flags</strong> for South India. Plant them where they reach the most students, then see if you beat the planner.</p>
+</header>
+<div class="class">
+<div class="frame">
+<div class="map"><canvas id="cv" role="img" aria-label="Blackboard map of South India. Chalk dots are students. Cities can also be chosen in the table further down."></canvas></div>
+<div class="side">
+<div><span class="soft">Students within reach</span><div class="hand big" id="score"></div><div class="meter" id="meter" aria-hidden="true"></div></div>
+<ul class="flags" id="flags"></ul>
+<p class="say" id="say" aria-live="polite"></p>
+</div>
+</div>
+<div class="ledge">
+<button class="main" id="show">Show the planner's picks</button>
+<button id="wipe">Wipe the board</button>
+<div class="switch" role="group" aria-label="How to count students"><button id="fix1" aria-pressed="true">Correct for unmapped schools</button><button id="fix0" aria-pressed="false">Count map pins as they are</button></div>
+</div>
+</div>
+<section>
+<h2>The trap in the map</h2>
+<p>Volunteers have mapped schools far more fully in some states than in others. Count the pins as they are, and every new campus lands in Kerala. Press <strong>Count map pins as they are</strong> on the ledge and watch the chalk move.</p>
+<p class="soft">Schools on the map per 100,000 people</p>
+<div class="bars" id="gap"></div>
+<p>So each state's schools are scaled to its population before anything is planned.</p>
+</section>
+<section>
+<h2>Change the assumptions</h2>
+<p class="soft">Nobody outside the company knows these. Move one and the planner thinks again.</p>
+<div class="tune" id="tune"></div>
+<p id="plan" aria-live="polite"></p>
+</section>
+<section>
+<h2>Which cities keep winning?</h2>
+<p class="soft">Share of <span id="runs"></span> plans, each with different random assumptions, that put the city in the top three.</p>
+<div class="bars" id="sure"></div>
+</section>
+<section>
+<h2>Every city</h2>
+<p class="soft">Reach added is what the city would bring as the next campus on the board as it stands now.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>City</th><th>Reach added</th><th>Tech and company offices</th><th>Possible hosts</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="soft">
+<h2 style="color:var(--chalk)">What is real and what is assumed</h2>
+<p><strong>Real:</strong> schools, colleges, offices, cities and borders from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL), state populations from Census 2011, and income per person for 2024-25. The four campus cities are named on <a href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>.</p>
+<p><strong>Assumed:</strong> how fast a campus loses its pull with distance, and how many offices and host colleges a city needs. Reach is a score for comparing cities. It is not a forecast of admissions.</p>
+<p><strong>Not covered:</strong> rival colleges' intake, rents, partner terms, state rules and exam results. Distances are straight lines.</p>
+<p>An independent project, not connected to Newton School.</p>
+</section>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cfg=JSON.parse(JSON.stringify(D.cfg)),SN=Object.keys(cfg.states),COL=['#ffd95a','#ff9fb8','#8fd3ff'];
+const R=Math.PI/180,km=(a,b)=>{const h=Math.sin((a.lat-b.lat)*R/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin((a.lon-b.lon)*R/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const cells=D.cells.map(c=>({lon:c[0],lat:c[1],s:c[2],all:c[3],private:c[4]}));
+const cities=D.cities.map((c,i)=>({i,name:c[0],s:c[1],lon:c[2],lat:c[3],offices:c[4],hosts:c[5]}));
+const N=cells.length,near=cells.map(c=>Math.min(...cfg.open_now.map(o=>km(c,o)))),far=cities.map(t=>cells.map(c=>km(c,t)));
+/* the same rules as plan.py */
+function demand(){
+ const q=cfg.demand,k=q.schools,sum=SN.map((_,s)=>cells.reduce((a,c)=>a+(c.s===s?c[k]:0),0));
+ const w=cells.map(c=>{const st=cfg.states[SN[c.s]];return c[k]*(q.fix_mapping?st.population/sum[c.s]:1)*st.income**(q.fix_mapping?q.income:0)}),t=w.reduce((a,b)=>a+b,0);
+ return w.map(x=>x/t)}
+const ok=c=>c.offices>=cfg.must_have.offices&&c.hosts>=cfg.must_have.hosts;
+const pull=d=>.5**(d/cfg.pull.half_km);
+const best=ch=>near.map((d,n)=>ch.reduce((m,i)=>Math.min(m,far[i][n]),d));
+const reach=ch=>best(ch).reduce((a,d,n)=>a+W[n]*pull(d),0);
+const adds=(i,b)=>{let a=0;for(let n=0;n<N;n++)if(far[i][n]<b[n])a+=W[n]*(pull(far[i][n])-pull(b[n]));return a};
+function choose(k){const ch=[];while(ch.length<k){const b=best(ch);let m=1e-12,t=-1;for(const c of cities)if(ok(c)&&!ch.includes(c.i)){const a=adds(c.i,b);if(a>m){m=a;t=c.i}}if(t<0)break;ch.push(t)}return ch}
+let W=demand(),shown=W.slice(),mine=[],theirs=null,hover=null,grow={},tick=0;
+/* drawing */
+const cv=$('cv'),g=cv.getContext('2d');let vw,vh,scale,ox,oy,slate;
+const B=[73.3,7.9,84.9,20],kx=Math.cos(13.5*R);
+const X=l=>ox+(l-B[0])*kx*scale,Y=l=>oy+(B[3]-l)*scale;
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function chalk(c,pts,w,a){c.lineJoin=c.lineCap='round';for(let k=0;k<3;k++){c.globalAlpha=a*(k?.45:1);c.lineWidth=w*(k?.6:1);c.beginPath();pts.forEach((p,i)=>{const x=p[0]+(rnd()-.5)*k*1.5,y=p[1]+(rnd()-.5)*k*1.5;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}c.globalAlpha=1}
+function fit(){
+ const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);vw=r.width;vh=r.height;cv.width=vw*q;cv.height=vh*q;g.setTransform(q,0,0,q,0,0);
+ scale=Math.min((vw-24)/((B[2]-B[0])*kx),(vh-24)/(B[3]-B[1]));ox=(vw-(B[2]-B[0])*kx*scale)/2;oy=(vh-(B[3]-B[1])*scale)/2;
+ slate=document.createElement('canvas');slate.width=vw*q;slate.height=vh*q;const c=slate.getContext('2d');c.setTransform(q,0,0,q,0,0);seed=7;
+ c.fillStyle='#1f3a31';c.fillRect(0,0,vw,vh);
+ for(let i=0;i<26;i++){const x=rnd()*vw,y=rnd()*vh,s=60+rnd()*150,m=c.createRadialGradient(x,y,0,x,y,s);m.addColorStop(0,'rgba(220,235,225,.035)');m.addColorStop(1,'rgba(220,235,225,0)');c.fillStyle=m;c.fillRect(x-s,y-s,2*s,2*s)}
+ c.strokeStyle='#dfe6da';for(const o of D.outlines){const p=[];for(let i=0;i<o.length;i+=2)p.push([X(o[i]),Y(o[i+1])]);chalk(c,p,1.2,.5)}}
+function owner(ch,n){let m=near[n],t=-1;ch.forEach((i,k)=>{if(far[i][n]<m){m=far[i][n];t=k}});return[t,m]}
+function flag(x,y,color,text,big){
+ g.strokeStyle='#f1f2e8';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-(big?34:20));g.stroke();
+ g.fillStyle=color;g.beginPath();if(big){g.moveTo(x,y-34);g.lineTo(x+25,y-26);g.lineTo(x,y-17)}else{g.rect(x,y-20,15,10)}g.fill();
+ if(big){g.fillStyle='#1b2722';g.font='700 12px "Segoe UI",sans-serif';g.fillText(text,x+4,y-21.5)}}
+function label(t,x,y,color){g.font='13px "Segoe Print","Bradley Hand",cursive';const w=g.measureText(t).width;x=Math.min(vw-w-4,Math.max(4,x));g.lineWidth=4;g.strokeStyle='rgba(24,46,39,.92)';g.strokeText(t,x,y);g.fillStyle=color;g.fillText(t,x,y)}
+function draw(){
+ g.drawImage(slate,0,0,vw,vh);
+ const ch=theirs||mine,own=cells.map((_,n)=>owner(ch,n));
+ ch.forEach((i,k)=>{const t=grow[i]??1,c=cities[i],x=X(c.lon),y=Y(c.lat);g.strokeStyle=COL[k];for(let n=0;n<N;n++)if(own[n][0]===k){const p=pull(own[n][1]);if(p<.12)continue;g.globalAlpha=Math.min(.6,.1+p*.5);g.lineWidth=.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+(X(cells[n].lon)-x)*t,y+(Y(cells[n].lat)-y)*t);g.stroke()}});
+ for(let n=0;n<N;n++){const r=Math.min(9,Math.sqrt(shown[n])*scale*.95);if(r<.35)continue;const[o,d]=own[n],t=o<0?1:(grow[ch[o]]??1),p=pull(d);g.globalAlpha=.28+.62*p;g.fillStyle=o>=0&&t>=.6?COL[o]:'#e9ece0';g.beginPath();g.arc(X(cells[n].lon),Y(cells[n].lat),r,0,7);g.fill()}
+ g.globalAlpha=1;
+ for(const c of cities){const x=X(c.lon),y=Y(c.lat),y1=ok(c);g.beginPath();g.arc(x,y,y1?6:3,0,7);g.fillStyle='#1f3a31';g.fill();g.lineWidth=y1?2.2:1;g.strokeStyle=y1?'#fff':'rgba(241,242,232,.6)';g.stroke()}
+ for(const o of cfg.open_now){flag(X(o.lon),Y(o.lat),'#f1f2e8','',false);label(o.city,X(o.lon)+18,Y(o.lat)-10,'#f1f2e8')}
+ ch.forEach((i,k)=>{const c=cities[i];flag(X(c.lon),Y(c.lat),COL[k],k+1,true);label(c.name,X(c.lon)+10,Y(c.lat)+17,COL[k])});
+ if(hover&&!ch.includes(hover.i)){const x=X(hover.lon),y=Y(hover.lat);g.beginPath();g.arc(x,y,11,0,7);g.strokeStyle='#ffd95a';g.lineWidth=2.5;g.stroke();label(hover.name+(ok(hover)?'':' (fails a must-have)'),x+14,y-8,'#fff')}}
+function animate(ids){
+ const t0=performance.now(),from=shown.slice(),id=++tick;if(still){shown=W.slice();draw();return}ids.forEach(i=>grow[i]=0);
+ (function f(now){if(id!==tick){ids.forEach(i=>grow[i]=1);return}const e=now-t0;let more=e<800;const m=Math.min(1,Math.max(0,e/800)),s=1-(1-m)**3;shown=W.map((w,n)=>from[n]+(w-from[n])*s);
+  ids.forEach((i,k)=>{const t=Math.min(1,Math.max(0,(e-k*650)/900));grow[i]=1-(1-t)**3;if(t<1)more=true});draw();if(more)requestAnimationFrame(f)})(t0)}
+/* words */
+const pc=x=>(x*100).toFixed(1)+'%',pts=x=>(x*100).toFixed(1)+' points';
+function show(msg){
+ const ch=theirs||mine,base=reach([]),v=reach(ch);$('score').textContent=pc(v);
+ let b=base;const parts=[`<i style="width:${base*100}%;background:#dfe5da"></i>`],li=[];
+ ch.forEach((i,k)=>{const r=reach(ch.slice(0,k+1)),c=cities[i];parts.push(`<i style="width:${(r-b)*100}%;background:${COL[k]}"></i>`);
+  li.push(`<li style="--c:${COL[k]}">${theirs?'':`<button class="mini" data-out="${i}" aria-label="Remove ${c.name}">Remove</button>`}<strong>${k+1}. ${c.name}</strong> adds ${pts(r-b)}<small>${c.offices} tech and company offices, ${c.hosts} possible hosts nearby</small></li>`);b=r});
+ $('meter').innerHTML=parts.join('');$('flags').innerHTML=li.join('')||`<li style="--c:#f1f2e8">The three campuses already open nearby reach ${pc(base)}.<small>Click a city with a thick ring to plant a flag.</small></li>`;
+ if(msg!==undefined)$('say').innerHTML=msg;$('show').textContent=theirs?'Back to my board':"Show the planner's picks";
+ const now=best(ch),full=ch.length>=cfg.campuses;
+ $('rows').innerHTML=cities.map(c=>({c,a:ch.includes(c.i)?-1:adds(c.i,now)})).sort((p,q)=>q.a-p.a).map(({c,a})=>`<tr class="${ok(c)?'':'no'}"><td>${c.name}</td><td>${a<0?'on the board':pts(a)}</td><td>${c.offices}</td><td>${c.hosts}</td><td>${a<0?'':ok(c)?`<button class="mini" data-in="${c.i}" ${full||theirs?'disabled':''} aria-label="Plant a flag in ${c.name}">Plant</button>`:'fails a must-have'}</td></tr>`).join('');
+ const pk=choose(cfg.campuses);$('plan').innerHTML=pk.length?`With these settings the planner opens <strong>${pk.map(i=>cities[i].name).join(', then ')}</strong>, taking reach from ${pc(base)} to <strong>${pc(reach(pk))}</strong>.`:'No city passes these must-haves. Lower one of them.'}
+function verdict(){
+ const p=choose(cfg.campuses),a=reach(mine),b=reach(p),s=x=>x.slice().sort().join();if(mine.length<cfg.campuses)return`${cfg.campuses-mine.length} flag${cfg.campuses-mine.length===1?'':'s'} left.`;
+ return s(mine)===s(p)?'You found the same three cities as the planner.':a>=b?`You beat the planner: ${pc(a)} against ${pc(b)}.`:`Your three reach ${pc(a)}. The planner gets ${pc(b)}. Can you find what you missed?`}
+function plant(i){
+ const c=cities[i];if(theirs){theirs=null}if(mine.includes(i))return out(i);
+ if(!ok(c)){show(`<strong>${c.name}</strong> fails a must-have: ${c.offices} offices (needs ${cfg.must_have.offices}) and ${c.hosts} possible hosts (needs ${cfg.must_have.hosts}).`);draw();return}
+ if(mine.length>=cfg.campuses){show('All your flags are planted. Remove one first.');draw();return}
+ mine.push(i);show(verdict());animate([i])}
+function out(i){mine=mine.filter(x=>x!==i);show(verdict());draw()}
+$('flags').onclick=e=>{const b=e.target.closest('[data-out]');if(b)out(+b.dataset.out)};
+$('rows').onclick=e=>{const b=e.target.closest('[data-in]');if(b){plant(+b.dataset.in);cv.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
+$('show').onclick=()=>{if(theirs){theirs=null;show(verdict());draw()}else{theirs=choose(cfg.campuses);show(mine.length===cfg.campuses?`Planner ${pc(reach(theirs))}, you ${pc(reach(mine))}.`:'The planner adds one campus at a time, always the city that brings the most new reach.');animate(theirs)}};
+$('wipe').onclick=()=>{mine=[];theirs=null;hover=null;show('');let x=-90;const id=++tick;if(still){draw();return}const old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);const q=cv.width/vw;
+ (function f(){if(id!==tick)return;x+=vw/26;draw();const s=Math.max(0,x);if(x<vw)g.drawImage(old,s*q,0,cv.width-s*q,cv.height,s,0,vw-s,vh);g.fillStyle='#c9b79c';g.fillRect(x,vh*.5-70+Math.sin(x/28)*vh*.22,34,140);if(x<vw+20)requestAnimationFrame(f);else draw()})()};
+function honest(ch){const w=W;cfg.demand.fix_mapping=true;W=demand();const r=reach(ch);W=w;cfg.demand.fix_mapping=false;return r}
+function setFix(v){cfg.demand.fix_mapping=v;$('fix1').setAttribute('aria-pressed',v);$('fix0').setAttribute('aria-pressed',!v);const was=theirs;W=demand();theirs=choose(cfg.campuses);show(v?`Corrected for unmapped schools, the planner opens ${theirs.map(i=>cities[i].name).join(', ')}.`:`This looks better, but it is an illusion. Corrected for unmapped schools, these three cities reach only <strong>${pc(honest(theirs))}</strong>.`);animate(theirs)}
+$('fix1').onclick=()=>setFix(true);$('fix0').onclick=()=>setFix(false);
+function hit(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,m=18;for(const c of cities){const q=Math.hypot(X(c.lon)-x,Y(c.lat)-y)-(ok(c)?5:0);if(q<m){m=q;b=c}}return b}
+cv.onpointermove=e=>{const h=hit(e);if(h!==hover){hover=h;draw()}};cv.onpointerleave=()=>{hover=null;draw()};
+cv.onclick=e=>{const c=hit(e);hover=null;if(c)plant(c.i)};
+const knobs=[['pull','half_km','Distance that halves a campus\'s pull',30,200,5,v=>v+' km'],['must_have','offices','Tech and company offices needed',0,60,1,v=>v],['must_have','hosts','Possible host colleges needed',0,40,1,v=>v],['demand','income','Weight on income per person',0,2,.1,v=>v.toFixed(1)]];
+$('tune').innerHTML=knobs.map(([a,b,t,lo,hi,st],i)=>`<label>${t}<output id="o${i}"></output><input type="range" id="k${i}" min="${lo}" max="${hi}" step="${st}" value="${cfg[a][b]}"></label>`).join('');
+knobs.forEach(([a,b,,,,,f],i)=>{$('o'+i).textContent=f(cfg[a][b]);$('k'+i).oninput=e=>{cfg[a][b]=+e.target.value;$('o'+i).textContent=f(cfg[a][b]);W=demand();shown=W.slice();tick++;grow={};mine=mine.filter(j=>ok(cities[j]));if(theirs)theirs=choose(cfg.campuses);show(theirs?undefined:verdict());draw()}});
+const bars=(id,o,f,hot)=>{const m=Math.max(...Object.values(o));$(id).innerHTML=Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="${hot(k)?'hot':''}"><span>${k}</span><span><u style="width:${v/m*75}%"></u>${f(v)}</span></div>`).join('')};
+bars('gap',D.summary.schools_per_100k,v=>v.toFixed(1),k=>k==='Kerala');bars('sure',D.summary.top_three_share,v=>Math.round(v*100)+'%',k=>D.summary.top_three_share[k]>.5);$('runs').textContent=D.summary.runs.toLocaleString('en-IN');
+addEventListener('resize',()=>{fit();draw()});fit();show('');draw();
+window.__plan=()=>({picks:choose(cfg.campuses).map(i=>cities[i].name),reach:reach(choose(cfg.campuses)),now:reach([])});
+</script>
+</body>
+</html>
