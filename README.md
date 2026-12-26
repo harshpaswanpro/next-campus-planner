@@ -1,16 +1,20 @@
 # Next campus planner
 
-> **Where should a college open next?** Chennai, Coimbatore, then Vijayawada. They reach 34.9% of students once the map is corrected.
+> **Where should a college open next?** Chennai, Coimbatore, then Vijayawada. They lift the share of students within reach from 24.8% to 43.9%.
 
 **Newton School of Technology teaches in Bengaluru, Hyderabad, Pune and Delhi NCR. Where in South India should the next three campuses open?**
 
 A growth decision worked through on real map data, with a blackboard you can plan on.
 
-### [▶ Try it live](https://harshpaswanpro.github.io/next-campus-planner/)
+### [▶ Place three flags](https://harshpaswanpro.github.io/next-campus-planner/) · [Open the full board](https://harshpaswanpro.github.io/next-campus-planner/tool/)
 
-[![Planting campus flags on the blackboard map](assets/board.gif)](https://harshpaswanpro.github.io/next-campus-planner/)
+[![A wooden map of South India on a table, with pins and red flags](assets/table.jpg)](https://harshpaswanpro.github.io/next-campus-planner/)
 
-Plant three flags, watch the chalk lines run to the students each campus reaches, then see if you beat the planner. The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
+Place three flags on a wooden map and watch the pins of the students turn yellow. The numbers come from the full tool behind it:
+
+[![Planting campus flags on the blackboard map](assets/board.gif)](https://harshpaswanpro.github.io/next-campus-planner/tool/)
+
+Plant three flags, watch the chalk lines run to the students each campus reaches, then see if you beat the planner. The full tool is one file, [`docs/tool/index.html`](docs/tool/index.html), so it also works offline.
 
 ## The answer
 
@@ -95,7 +99,7 @@ pytest
 | [`results/cities.csv`](results/cities.csv) | All 82 cities with reach added, reach taken from open campuses, offices and hosts |
 | [`results/summary.json`](results/summary.json) | Every result in this README |
 | `results/scenarios.csv` | The 2,000 plans |
-| `docs/index.html` | The page |
+| `docs/tool/index.html` | The page |
 
 With Docker: `docker build -t nextcampus . && docker run nextcampus`
 
@@ -108,3 +112,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 An independent project, not connected to Newton School.
 
 **[See all my projects](https://harshpaswanpro.github.io/)** in one room.
+
+## The 3D place
+
+The entrance page is written with three.js. Its code is in `web/`. Build it with `npm install && npm run build`.

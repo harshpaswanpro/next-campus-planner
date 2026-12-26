@@ -1,4 +1,4 @@
-"""Write docs/index.html: one self-contained page where you plant campus flags on a blackboard map."""
+"""Write docs/tool/index.html: one self-contained page where you plant campus flags on a blackboard map."""
 
 import json
 import re

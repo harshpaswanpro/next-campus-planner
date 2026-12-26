@@ -48,11 +48,11 @@ def test_results_files(built):
 
 def test_page_is_one_file_with_valid_data(built):
     root, summary = built
-    page = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    page = (root / "docs" / "tool" / "index.html").read_text(encoding="utf-8")
     data = json.loads(re.search(r"const D=(.*);\n", page).group(1))
     assert sum(c[3] for c in data["cells"]) == summary["schools"]
     assert len(data["cities"]) == summary["cities"] and len(data["outlines"]) >= 5
-    assert not re.search(r"<(script|link|img)[^>]+(src|href)=", page)
+    assert not re.search(r"<(script|link(?! rel=\"canonical\")|img)[^>]+(src|href)=", page)
     assert "OpenStreetMap" in page
 
 

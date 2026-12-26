@@ -1,4 +1,4 @@
-"""nextcampus run        rebuild results/, assets/ and docs/index.html from data/"""
+"""nextcampus run        rebuild results/, assets/ and docs/tool/index.html from data/"""
 
 import argparse
 import json
@@ -63,7 +63,7 @@ def run(root: Path) -> dict:
     (results / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
     outlines = site.rings(root / "data" / "states.csv", cfg["states"])
     charts.draw(root / "assets", summary, board, weight, outlines, cfg)
-    site.write_page(root / "docs" / "index.html", site.page_data(cells, cities, outlines, cfg, summary))
+    site.write_page(root / "docs" / "tool" / "index.html", site.page_data(cells, cities, outlines, cfg, summary))
     log.info("next: %s", ", ".join(p["city"] for p in summary["plan"]["picks"]))
     return summary
 
