@@ -1,5 +1,7 @@
 # Next campus planner
 
+> **Where should a college open next?** Chennai, Coimbatore, then Vijayawada. They reach 34.9% of students once the map is corrected.
+
 **Newton School of Technology teaches in Bengaluru, Hyderabad, Pune and Delhi NCR. Where in South India should the next three campuses open?**
 
 A growth decision worked through on real map data, with a blackboard you can plan on.
@@ -104,3 +106,5 @@ The tests cover the data checks, the weighting, the planning rules and the finis
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Details and other sources are in [`data/README.md`](data/README.md). Code: [MIT](LICENSE).
 
 An independent project, not connected to Newton School.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
